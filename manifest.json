@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "emilsall.gradient-wallpaper",
+  "name": "Gradient Wallpaper",
+  "version": "1.0.0",
+  "author": "Emil Sall",
+  "license": "MIT",
+  "homepage": "https://github.com/emilsall/omarchy-gradient-wallpaper",
+  "description": "Generate organic grainy mesh-gradient wallpapers with curated presets, manual color/chaos/grain editor, favorites, Omarchy theme sync, scheduled rotation, live GPU drift animation, and PNG export.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Gradient Wallpaper",
+    "description": "Organic grainy mesh-gradient wallpaper generator with presets, custom editor, favorites, theme sync, auto-rotation, and live animation.",
+    "category": "Appearance",
+    "allowMultiple": false,
+    "defaultSection": "left",
+    "aliases": [
+      "gradient",
+      "wallpaper",
+      "wallpapers",
+      "background",
+      "grain"
+    ],
+    "defaults": {
+      "enabled": "On",
+      "barSection": "left",
+      "monitorMode": "all",
+      "targetMonitor": "",
+      "autoRotateMode": "off",
+      "autoRotateSource": "random",
+      "themeSync": "Off",
+      "animate": "Off",
+      "animationSpeed": 100
+    },
+    "schema": [
+      {
+        "key": "enabled",
+        "type": "enum",
+        "label": "Enabled",
+        "options": [
+          "On",
+          "Off"
+        ],
+        "defaultValue": "On",
+        "description": "When off, the gradient wallpaper layer fades out and your Omarchy theme wallpaper is restored."
+      },
+      {
+        "key": "barSection",
+        "type": "enum",
+        "label": "Bar placement",
+        "options": [
+          "left",
+          "center",
+          "right"
+        ],
+        "defaultValue": "left",
+        "description": "Choose which section of the Omarchy bar displays the Gradient Wallpaper icon."
+      },
+      {
+        "key": "monitorMode",
+        "type": "enum",
+        "label": "Monitor mode",
+        "options": [
+          "all",
+          "per-screen",
+          "specific"
+        ],
+        "defaultValue": "all",
+        "description": "Display the same gradient on all monitors, a unique gradient on each monitor, or limit to a specific monitor."
+      },
+      {
+        "key": "targetMonitor",
+        "type": "string",
+        "label": "Target monitor",
+        "defaultValue": "",
+        "description": "Output name (e.g. HDMI-A-1) used when Monitor mode is set to specific."
+      },
+      {
+        "key": "autoRotateMode",
+        "type": "enum",
+        "label": "Auto-change schedule",
+        "options": [
+          "off",
+          "login",
+          "15m",
+          "30m",
+          "1h",
+          "3h",
+          "6h",
+          "24h"
+        ],
+        "defaultValue": "off",
+        "description": "Automatically change the gradient wallpaper on login or at a chosen interval."
+      },
+      {
+        "key": "autoRotateSource",
+        "type": "enum",
+        "label": "Auto-change source",
+        "options": [
+          "random",
+          "theme",
+          "favorites",
+          "presets"
+        ],
+        "defaultValue": "random",
+        "description": "Where automatic wallpaper changes pick gradients from."
+      },
+      {
+        "key": "themeSync",
+        "type": "enum",
+        "label": "Sync with Omarchy theme",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "defaultValue": "Off",
+        "description": "Automatically regenerate the gradient palette whenever you switch Omarchy themes."
+      },
+      {
+        "key": "animate",
+        "type": "enum",
+        "label": "Live drift animation",
+        "options": [
+          "Off",
+          "On"
+        ],
+        "defaultValue": "Off",
+        "description": "Slowly animate the gradient flow on the GPU while keeping film grain natural."
+      },
+      {
+        "key": "animationSpeed",
+        "type": "integer",
+        "label": "Animation speed (%)",
+        "defaultValue": 100,
+        "min": 20,
+        "max": 250,
+        "description": "Speed multiplier for live drift animation (100% is gentle ambient motion)."
+      }
+    ]
+  }
+}
