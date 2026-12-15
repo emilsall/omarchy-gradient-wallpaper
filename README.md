@@ -62,23 +62,11 @@ No extra system packages or background systemd services are required — the com
 
 ## Installation
 
-### Via Omarchy Plugin CLI (recommended)
-
 ```sh
 omarchy plugin add https://github.com/emilsall/omarchy-gradient-wallpaper.git --enable
 ```
 
 Omarchy clones and validates the plugin, registers it at `~/.config/omarchy/plugins/emilsall.gradient-wallpaper`, and enables its bar widget and background service.
-
-### Local install from a cloned repository
-
-```sh
-git clone https://github.com/emilsall/omarchy-gradient-wallpaper.git
-cd omarchy-gradient-wallpaper
-./install.sh
-```
-
-Pass `--symlink` to symlink the working tree during development, or `--no-enable` to copy without enabling.
 
 ## Usage
 
@@ -153,11 +141,10 @@ To uninstall completely:
 omarchy plugin remove emilsall.gradient-wallpaper
 ```
 
-Or if installed locally with `./install.sh`:
+To also remove saved state and favorites:
 
 ```sh
-./uninstall.sh             # keeps saved favorites in ~/.local/state/omarchy/gradient-wallpaper
-./uninstall.sh --purge-state  # also deletes saved state and favorites
+rm -rf ~/.local/state/omarchy/gradient-wallpaper
 ```
 
 ## Development

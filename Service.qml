@@ -534,6 +534,17 @@ Item {
     saveTimer.restart()
   }
 
+  function buildSaveCommand(payload) {
+    return [
+      "bash", "-c",
+      "mkdir -p -- \"$1\" && tmp=\"$(mktemp -- \"$1/.state.json.XXXXXX\")\" && trap 'rm -f -- \"$tmp\"' EXIT && printf '%s\\n' \"$3\" > \"$tmp\" && mv -f -- \"$tmp\" \"$2\"",
+      "gradient-wallpaper-save",
+      root.stateDir,
+      root.stateFile,
+      payload
+    ]
+  }
+
   function flushSave() {
     var payload = JSON.stringify({
       version: 1,
@@ -549,14 +560,7 @@ Item {
       return
     }
     root.pendingSavePayload = ""
-    stateWriter.command = [
-      "bash", "-c",
-      "mkdir -p -- \"$1\" && printf '%s\\n' \"$3\" > \"$2.tmp\" && mv -f -- \"$2.tmp\" \"$2\"",
-      "gradient-wallpaper-save",
-      root.stateDir,
-      root.stateFile,
-      payload
-    ]
+    stateWriter.command = root.buildSaveCommand(payload)
     stateWriter.running = true
   }
 
@@ -566,14 +570,7 @@ Item {
       if (root.pendingSavePayload !== "") {
         var next = root.pendingSavePayload
         root.pendingSavePayload = ""
-        stateWriter.command = [
-          "bash", "-c",
-          "mkdir -p -- \"$1\" && printf '%s\\n' \"$3\" > \"$2.tmp\" && mv -f -- \"$2.tmp\" \"$2\"",
-          "gradient-wallpaper-save",
-          root.stateDir,
-          root.stateFile,
-          next
-        ]
+        stateWriter.command = root.buildSaveCommand(next)
         stateWriter.running = true
       }
     }
