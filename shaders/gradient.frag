@@ -90,7 +90,7 @@ void main() {
 
     float chaos = clamp(uChaos, 0.0, 1.0);
     float grain = clamp(uGrain, 0.0, 1.0);
-    int count = clamp(int(uColorCount + 0.5), 2, 6);
+    int count = int(clamp(uColorCount + 0.5, 2.0, 6.0));
 
     vec2 seedOffA = (hash21(uSeed * 1.37 + 11.1) - 0.5) * 40.0;
     vec2 seedOffB = (hash21(uSeed * 2.71 + 29.7) - 0.5) * 40.0;
